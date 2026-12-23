@@ -347,6 +347,18 @@ nav.main a{white-space:nowrap}
 .cal iframe{display:block;width:100%;height:760px;border:0}
 .fine-dl a{color:var(--blue);font-weight:700}
 @media (max-width:640px){.cal iframe{height:900px}}
+
+.ask{max-width:860px;margin:26px auto 0;background:var(--sky);border-radius:var(--r);padding:clamp(18px,4vw,30px)}
+.ask h3{margin:0 0 6px;color:var(--navy);font-size:1.25rem}
+.ask p{margin:0 0 16px;color:var(--ink);line-height:1.55}
+.ask form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ask .w{grid-column:1/-1}
+.ask label{display:block;font-weight:600;font-size:.92rem;color:var(--ink)}
+.ask input,.ask select,.ask textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #8b97a9;border-radius:12px;background:#fff;color:var(--ink)}
+.ask textarea{min-height:88px;resize:vertical}
+.ask input:focus-visible,.ask select:focus-visible,.ask textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ask .go{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.ask form{grid-template-columns:1fr}.ask .go .btn{width:100%;justify-content:center}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -497,6 +509,18 @@ nav.main a{white-space:nowrap}
     <div class="season-cta">
       <a class="btn btn-navy" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33jtF4klkbuAZTxCyQq1nVFQyrRN_iEwgLsJd4LAVrBQOJ9HBBz9qLpny2IrAgu5zrVXvo3Otb?gv=true" target="_blank" rel="noopener">Abrir el calendario aparte</a>
       <a class="btn btn-wa" href="https://wa.me/18138302858?text=Hola%2C%20quiero%20agendar%20una%20cita">Prefiero WhatsApp</a>
+    </div>
+    <div class="ask" id="otro-horario">
+      <h3>¿No encuentras el día o la hora que necesitas?</h3>
+      <p>Envíanos un mensaje y evaluamos tu caso. Esto no reserva la cita: te respondemos para decirte si podemos atenderte en ese horario.</p>
+      <form id="askForm">
+        <label>Nombre y apellido<input name="n" required maxlength="80" autocomplete="name"></label>
+        <label>Tipo de trámite<select name="t" required><option value="">Elige uno</option><option>Taxes personales</option><option>Taxes de compañía</option><option>ITIN</option><option>Contabilidad</option><option>Formularios de inmigración</option><option>Traducción</option><option>Notarización (Notary Public)</option><option>Otro</option></select></label>
+        <label>Día que necesitas<input name="d" type="date" required></label>
+        <label>Hora que te conviene<input name="h" type="time" required></label>
+        <label class="w">Cuéntanos por qué lo necesitas (opcional)<textarea name="m" maxlength="500"></textarea></label>
+        <div class="w go"><button class="btn btn-wa" type="submit" value="wa">Enviar por WhatsApp</button><button class="btn btn-navy" type="submit" value="mail">Enviar por correo</button></div>
+      </form>
     </div>
     <p class="fine-dl">Recibirás la confirmación por correo. Después te avisamos si la cita será en persona o a distancia. Revisa <a href="#documentos">qué documentos traer</a>. No escribas tu número de Seguro Social ni datos del banco en el formulario. No somos CPA ni abogados y no damos asesoría legal.</p>
   </div>
@@ -856,6 +880,21 @@ nav.main a{white-space:nowrap}
 })();
 </script>
 <!-- Asistente virtual BAAEVA (mismo de la página anterior) -->
+<script>
+(function(){
+  var f=document.getElementById('askForm'),n=new Date();
+  f.elements.d.min=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var v=function(k){return f.elements[k].value.trim()},d=v('d').split('-'),h=v('h').split(':'),H=+h[0],x=v('m');
+    var t='Hola, soy '+v('n')+'. No encontré disponible el horario que necesito y quiero que evalúen mi caso.\nTrámite: '+v('t')+
+      '\nDía: '+new Date(d[0],d[1]-1,d[2]).toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+
+      '\nHora: '+(H%12||12)+':'+h[1]+(H<12?' a. m.':' p. m.')+' (hora de Florida)'+(x?'\nMotivo: '+x:'');
+    if(e.submitter&&e.submitter.value==='mail')location.href='mailto:baaeva23@gmail.com?subject='+encodeURIComponent('Solicitud de otro horario - '+v('n'))+'&body='+encodeURIComponent(t);
+    else{var u='https://wa.me/18138302858?text='+encodeURIComponent(t);if(!window.open(u,'_blank'))location.href=u}
+  };
+})();
+</script>
 <script src="assistant.js"></script>
 </body>
 </html>
