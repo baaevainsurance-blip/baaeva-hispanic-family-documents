@@ -84,7 +84,7 @@ nav.main a.btn,.solid nav.main a.btn{color:#fff;margin-left:8px;padding:12px 20p
 .menu-toggle i,.menu-toggle i::before,.menu-toggle i::after{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;position:relative}
 .menu-toggle i::before,.menu-toggle i::after{content:"";position:absolute;left:0}
 .menu-toggle i::before{top:-5px}.menu-toggle i::after{top:5px}
-@media (max-width:1140px){
+@media (max-width:1200px){
   .menu-toggle{display:inline-flex}
   header.site .wrap{position:relative}
   nav.main{display:none;position:absolute;left:var(--gl);right:var(--gr);top:calc(100% + 6px);background:#fff;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:18px;box-shadow:0 30px 60px -20px rgba(11,26,51,.5)}
@@ -312,6 +312,37 @@ html{scroll-padding-top:140px}
 .nw.top .nw-m b,.nw.top a{color:#ffc7ca}
 @media (max-width:1000px){.news{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.news{grid-template-columns:1fr}.nw.top{padding:24px 20px}}
+.st{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 28px;scroll-margin-top:140px}
+.st h3{font-size:1.4rem}
+.st>p{color:var(--muted);margin-top:8px}
+.st-g{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:22px}
+.st-g>div{border-radius:18px;padding:22px 20px;background:var(--sky)}
+.st-g .nk{background:var(--red-soft)}
+.st h4{margin:0 0 12px;font-size:1.05rem;color:var(--navy)}
+.st .nk h4{color:#9c1f27}
+.st-g ul{margin:0;padding-left:20px}
+.st-g li{margin-top:7px;line-height:1.45}
+.st-g p{margin-top:14px;font-size:.92rem}
+.st-n{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.st-n p{font-size:.95rem;line-height:1.55}
+.st .st-f{font-size:.86rem;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.st-f a{color:var(--blue);font-weight:700}
+nav.main a{white-space:nowrap}
+@media (min-width:1201px) and (max-width:1320px){nav.main a{padding:9px 10px;font-size:.9rem}}
+.dcs{columns:2;column-gap:20px;margin-top:46px}
+.dc{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
+.dc legend{float:left;width:100%;padding:0;margin-bottom:8px;font-weight:800;font-size:1.15rem;color:var(--navy)}
+.dc label{clear:both;display:grid;grid-template-columns:22px 1fr;gap:12px;padding:9px 0;cursor:pointer;line-height:1.45;font-size:.98rem}
+.dc input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.dc input:checked+span{color:var(--muted);text-decoration:line-through}
+@media (max-width:900px){.st-g,.st-n{grid-template-columns:1fr}.dcs{columns:1}}
+@media (max-width:560px){.st{padding:24px 18px}}
+@media print{
+  body.pd>*:not(main),body.pd main>*:not(#documentos),body.pd #documentos .season-cta{display:none!important}
+  body.pd .section{padding:0;background:#fff}body.pd .reveal{opacity:1!important;transform:none!important}
+  body.pd .sec-head h2{font-size:20pt}body.pd .dcs{columns:2;margin-top:14px}
+  body.pd .dc{padding:8px 12px;margin-bottom:10px}body.pd .dc label{font-size:9.5pt;padding:3px 0}body.pd .dc legend{font-size:11.5pt}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -327,6 +358,7 @@ html{scroll-padding-top:140px}
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav"><i></i>Menú</button>
     <nav class="main" id="mainNav">
       <a href="#temporada">Taxes 2027</a>
+      <a href="#documentos">Documentos</a>
       <a href="#noticias">Noticias</a>
       <a href="#servicios">Servicios</a>
       <a href="#equipo">Equipo</a>
@@ -423,7 +455,32 @@ html{scroll-padding-top:140px}
   </div>
 </section>
 
-<section class="section tint" id="fechas-limite">
+<section class="section tint" id="documentos">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Tu cita de taxes</span>
+      <h2>¿Qué documentos <em>llevo a mi cita?</em></h2>
+      <p>Trae solo lo que se aplique a tu caso. Marca lo que ya tienes o imprime la lista.</p>
+    </div>
+    <div class="dcs">
+      <fieldset class="dc"><legend>Para todos</legend><label><input type="checkbox" id="doc1"><span>Identificación con foto vigente, tuya y de tu cónyuge</span></label><label><input type="checkbox" id="doc2"><span>Tarjeta de Seguro Social o carta de ITIN de cada persona de la declaración</span></label><label><input type="checkbox" id="doc3"><span>Fecha de nacimiento de todos</span></label><label><input type="checkbox" id="doc4"><span>Declaración de taxes del año anterior</span></label><label><input type="checkbox" id="doc5"><span>Número de ruta y de cuenta del banco para el depósito directo</span></label><label><input type="checkbox" id="doc6"><span>Cartas del IRS que hayas recibido y tu IP PIN, si tienes</span></label></fieldset>
+      <fieldset class="dc"><legend>Ingresos de 2026</legend><label><input type="checkbox" id="doc7"><span>W-2 de cada trabajo</span></label><label><input type="checkbox" id="doc8"><span>1099-NEC, 1099-MISC o 1099-K</span></label><label><input type="checkbox" id="doc9"><span>1099-G de desempleo</span></label><label><input type="checkbox" id="doc10"><span>SSA-1099 del Seguro Social y 1099-R de retiro</span></label><label><input type="checkbox" id="doc11"><span>1099-INT, 1099-DIV o 1099-B de bancos e inversiones</span></label><label><input type="checkbox" id="doc12"><span>Ingresos en efectivo, de renta o de criptomonedas, aunque no tengas forma</span></label></fieldset>
+      <fieldset class="dc"><legend>Hijos y dependientes</legend><label><input type="checkbox" id="doc13"><span>Seguro Social o ITIN de cada dependiente</span></label><label><input type="checkbox" id="doc14"><span>Acta de nacimiento</span></label><label><input type="checkbox" id="doc15"><span>Prueba de que vivieron contigo: carta de la escuela, del médico o del seguro</span></label><label><input type="checkbox" id="doc16"><span>Guardería: recibos, nombre, dirección y número de taxes del proveedor</span></label></fieldset>
+      <fieldset class="dc"><legend>Seguro médico</legend><label><input type="checkbox" id="doc17"><span>1095-A si tuviste seguro del Marketplace (Obamacare). Sin esa forma no debemos presentar la declaración</span></label></fieldset>
+      <fieldset class="dc"><legend>Créditos y deducciones</legend><label><input type="checkbox" id="doc18"><span>1098 de la hipoteca e impuestos de la propiedad</span></label><label><input type="checkbox" id="doc19"><span>1098-T de estudios y 1098-E de préstamo estudiantil</span></label><label><input type="checkbox" id="doc20"><span>Recibos de donaciones</span></label><label><input type="checkbox" id="doc21"><span>Propinas y horas extra: talones de pago o registros</span></label><label><input type="checkbox" id="doc22"><span>Préstamo de auto: intereses pagados en 2026, contrato y número VIN</span></label><label><input type="checkbox" id="doc23"><span>Documentos migratorios, si vas a pedir créditos con reembolso</span></label></fieldset>
+      <fieldset class="dc"><legend>Trabajas por cuenta propia</legend><label><input type="checkbox" id="doc24"><span>Total de ingresos del año</span></label><label><input type="checkbox" id="doc25"><span>Gastos por categoría, con recibos</span></label><label><input type="checkbox" id="doc26"><span>Registro de millas del vehículo</span></label><label><input type="checkbox" id="doc27"><span>Compras de equipo o herramientas</span></label><label><input type="checkbox" id="doc28"><span>Pagos a contratistas y pagos estimados al IRS</span></label></fieldset>
+      <fieldset class="dc"><legend>Compañías (LLC, S-Corp, C-Corp)</legend><label><input type="checkbox" id="doc29"><span>Carta del EIN y documentos de registro</span></label><label><input type="checkbox" id="doc30"><span>Estado de ganancias y pérdidas, y balance</span></label><label><input type="checkbox" id="doc31"><span>Estados de cuenta del banco y de tarjetas</span></label><label><input type="checkbox" id="doc32"><span>Nómina: W-3, 941 y 940</span></label><label><input type="checkbox" id="doc33"><span>Datos y porcentaje de cada socio</span></label><label><input type="checkbox" id="doc34"><span>Declaración del año anterior y aprobación de S-Corp, si aplica</span></label></fieldset>
+      <fieldset class="dc"><legend>Solicitar o renovar el ITIN</legend><label><input type="checkbox" id="doc35"><span>Pasaporte original vigente</span></label><label><input type="checkbox" id="doc36"><span>Carta del ITIN anterior, si vas a renovar</span></label><label><input type="checkbox" id="doc37"><span>La declaración de taxes que lo acompaña</span></label><label><input type="checkbox" id="doc38"><span>Para dependientes, pregúntanos antes: pueden pedir documentos adicionales</span></label></fieldset>
+    </div>
+    <div class="season-cta">
+      <button class="btn btn-navy" type="button" id="printDocs">Imprimir la lista</button>
+      <a class="btn btn-wa" href="https://wa.me/18138302858?text=Hola%2C%20quiero%20separar%20mi%20cita%20para%20los%20taxes%202026">Separar cita por WhatsApp</a>
+    </div>
+    <p class="fine-dl">¿Te falta algo? Avísanos antes de la cita. Por seguridad, no envíes números de Seguro Social ni de cuenta bancaria por comentarios o redes sociales. BAAEVA Hispanic Family Documents LLC · WhatsApp 813-830-2858. No somos CPA ni abogados.</p>
+  </div>
+</section>
+
+<section class="section" id="fechas-limite">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Fechas límite federales</span>
@@ -449,7 +506,7 @@ html{scroll-padding-top:140px}
   </div>
 </section>
 
-<section class="section" id="annual-report">
+<section class="section tint" id="annual-report">
   <div class="wrap ar">
     <div>
       <span class="eyebrow">Compañías de Florida</span>
@@ -475,7 +532,7 @@ html{scroll-padding-top:140px}
   </div>
 </section>
 
-<section class="section tint" id="noticias">
+<section class="section" id="noticias">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Noticias del IRS</span>
@@ -484,7 +541,21 @@ html{scroll-padding-top:140px}
     </div>
     <div class="news">
       <!-- NOTICIAS:LISTA (las más recientes primero; solo fuentes oficiales) -->
-      <article class="nw top"><p class="nw-m"><b>Regla final</b><span>21 dic 2026</span></p><h3>Cambia quién puede recibir el reembolso de cuatro créditos</h3><p>Desde las declaraciones de 2026, la parte reembolsada del crédito por hijos, el EITC, el de educación (AOTC) y el de adopción es solo para ciudadanos, nacionales de EE. UU. y “qualified aliens”, como residentes permanentes, asilados y refugiados. En una declaración conjunta basta con que uno de los dos cumpla. Quien no cumpla todavía puede usar el crédito para bajar el impuesto que debe.</p><a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens" target="_blank" rel="noopener">Ver en IRS.gov <span aria-hidden="true">↗</span></a></article>
+      <article class="nw top"><p class="nw-m"><b>Regla final</b><span>21 dic 2026</span></p><h3>Cambia quién puede recibir el reembolso de cuatro créditos</h3><p>Desde las declaraciones de 2026, la parte reembolsada del crédito por hijos, el EITC, el de educación (AOTC) y el de adopción es solo para ciudadanos, nacionales de EE. UU. y “qualified aliens”, como residentes permanentes, asilados y refugiados (ver la lista completa abajo). En una declaración conjunta basta con que uno de los dos cumpla. Quien no cumpla todavía puede usar el crédito para bajar el impuesto que debe.</p><a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens" target="_blank" rel="noopener">Ver en IRS.gov <span aria-hidden="true">↗</span></a></article>
+      <div class="st" id="estatus-elegibles">
+        <h3>¿Qué estatus migratorio permite recibir el reembolso?</h3>
+        <p>Se refiere solo a la parte que se paga como reembolso del crédito por hijos, el EITC, el AOTC y el crédito de adopción.</p>
+        <div class="st-g">
+          <div class="ok"><h4>Están en la lista de la ley</h4><ul><li>Ciudadanos y nacionales de EE. UU.</li><li>Residentes permanentes (green card)</li><li>Asilados, con el asilo ya aprobado</li><li>Refugiados</li><li>Personas con parole concedido por un año o más</li><li>Cubanos y haitianos que cumplen la definición de “Cuban/Haitian Entrant” (ver abajo)</li><li>Personas con withholding of removal aprobado</li><li>Ciudadanos de Micronesia, Islas Marshall y Palau que residen legalmente en EE. UU.</li><li>Ciertas víctimas de abuso familiar y de trata, con requisitos específicos</li></ul></div>
+          <div class="nk"><h4>No bastan por sí solos</h4><ul><li>Asilo pendiente (salvo cubanos y haitianos que cumplan la definición de abajo)</li><li>TPS</li><li>DACA</li><li>Visas temporales, como H-1B, L-1 o estudiante</li><li>Parole de menos de un año</li><li>Personas sin estatus migratorio</li></ul><p>Pueden calificar si además entran en otra categoría de la lista.</p></div>
+        </div>
+        <div class="st-n">
+          <p><b>Si eres de Cuba o Haití:</b> la definición de “entrant” puede incluir a quien entró con parole, está en proceso de remoción o tiene el asilo pendiente, mientras no haya una orden final de remoción. Trae todos tus documentos para revisarlo.</p>
+          <p><b>El día cuenta:</b> se mira tu estatus en la fecha en que presentas la primera declaración que pide el crédito. Enmendarla después no cambia esa fecha. Si tu estatus está por cambiar, consúltalo antes de presentar.</p>
+          <p><b>El estatus no es lo único:</b> cada crédito tiene sus propias reglas de ingresos, dependientes y número de Seguro Social. La elegibilidad se declara bajo pena de perjurio.</p>
+        </div>
+        <p class="st-f">Fuentes: <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens" target="_blank" rel="noopener">regla final del IRS</a>, <a href="https://www.law.cornell.edu/uscode/text/8/1641" target="_blank" rel="noopener">8 U.S.C. § 1641</a> y <a href="https://acf.gov/sites/default/files/documents/orr/orr_fact_sheet_cuban_haitian_entrant.pdf" target="_blank" rel="noopener">definición de Cuban/Haitian Entrant (HHS)</a>. Información general, no asesoría legal. No somos abogados; confirma tu estatus con un abogado de inmigración.</p>
+      </div>
       <article class="nw"><p class="nw-m"><b>Reembolsos</b><span>7 dic 2026</span></p><h3>Ya casi no hay cheques de reembolso en papel</h3><p>El IRS paga los reembolsos por depósito directo, con pocas excepciones. Ten a mano el número de ruta y de cuenta. Algunas tarjetas prepagadas y aplicaciones también sirven.</p><a href="https://www.irs.gov/newsroom/irs-reminder-get-ready-now-for-2027-filing-season" target="_blank" rel="noopener">Ver en IRS.gov <span aria-hidden="true">↗</span></a></article>
       <article class="nw"><p class="nw-m"><b>Personales</b><span>Año fiscal 2026</span></p><h3>Sube la deducción estándar</h3><p>$16,100 para solteros y casados que declaran por separado, $24,150 para cabeza de familia y $32,200 para casados que declaran juntos.</p><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener">Ver en IRS.gov <span aria-hidden="true">↗</span></a></article>
       <article class="nw"><p class="nw-m"><b>Trabajadores</b><span>2025 a 2028</span></p><h3>Deducción por propinas y horas extra</h3><p>Hasta $25,000 por propinas calificadas y hasta $12,500 por horas extra calificadas ($25,000 en declaración conjunta). Se reduce si el ingreso pasa de $150,000 ($300,000 juntos) y se necesita Seguro Social.</p><a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers" target="_blank" rel="noopener">Ver en IRS.gov <span aria-hidden="true">↗</span></a></article>
@@ -499,7 +570,7 @@ html{scroll-padding-top:140px}
   </div>
 </section>
 
-<section class="section" id="servicios">
+<section class="section tint" id="servicios">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Nuestros servicios</span>
@@ -586,7 +657,7 @@ html{scroll-padding-top:140px}
   </div>
 </section>
 
-<section class="section tint" id="equipo">
+<section class="section" id="equipo">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Equipo profesional</span>
@@ -631,7 +702,7 @@ html{scroll-padding-top:140px}
   </div>
 </section>
 
-<section class="section" id="seguros">
+<section class="section tint" id="seguros">
   <div class="wrap">
     <div class="ins reveal">
       <div>
@@ -645,7 +716,7 @@ html{scroll-padding-top:140px}
 </section>
 
 <!-- Formulario de clientes potenciales -->
-<section class="section tint" id="solicita-servicio">
+<section class="section" id="solicita-servicio">
   <style>
     .lf{background:#fff;border:1px solid #e3e7f0;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(10,30,70,.08);max-width:760px;margin:0 auto;text-align:left}
     .lf h3{margin:0 0 4px;font-size:1.3rem}.lf .lf-sub{margin:0 0 16px;color:#4a5568}
@@ -745,6 +816,8 @@ html{scroll-padding-top:140px}
     });
   }
   tick(); setInterval(tick,1000);
+  document.getElementById('printDocs').addEventListener('click',function(){document.body.classList.add('pd');window.print();});
+  window.addEventListener('afterprint',function(){document.body.classList.remove('pd');});
   // Días que faltan, contados por fecha en hora de Florida
   var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
   function days(d){return Math.round((Date.parse(d)-Date.parse(today))/DAY);}
