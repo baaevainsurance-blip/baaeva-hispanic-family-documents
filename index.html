@@ -359,6 +359,26 @@ nav.main a{white-space:nowrap}
 .ask input:focus-visible,.ask select:focus-visible,.ask textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ask .go{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:560px){.ask form{grid-template-columns:1fr}.ask .go .btn{width:100%;justify-content:center}}
+
+.bk{max-width:860px;margin:28px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(18px,4vw,34px)}
+.bk h3{margin:0 0 12px;font-size:1.05rem;color:var(--navy)}
+.bk-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x proximity}
+.bk button.o{font:inherit;cursor:pointer;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:14px;min-height:46px;padding:8px 12px;line-height:1.25}
+.bk button.o:hover{border-color:var(--blue)}
+.bk button.o:focus-visible,.bk input:focus-visible,.bk select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bk button.o[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.bk-days button.o{flex:0 0 78px;scroll-snap-align:start;text-align:center}
+.bk-days b{display:block;font-size:1.25rem}.bk-days small,.bk-hours small{display:block;font-size:.78rem}
+.bk-hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:22px}
+.bk-hours b{font-weight:700}
+.bk form{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.bk form>h3,.bk form>button,.bk form>p{grid-column:1/-1;margin:0}
+.bk label{display:block;font-weight:600;font-size:.92rem;color:var(--ink)}
+.bk input,.bk select{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #8b97a9;border-radius:12px;background:#fff;color:var(--ink)}
+.bk .hp{position:absolute;left:-9999px}
+.bk-msg{color:var(--ink);line-height:1.55}.bk-msg.bad{color:#a3222a;font-weight:600}
+.bk [hidden]{display:none!important}
+@media(max-width:560px){.bk form{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -481,13 +501,13 @@ nav.main a{white-space:nowrap}
       <p>Trae solo lo que se aplique a tu caso. Marca lo que ya tienes o imprime la lista.</p>
     </div>
     <div class="dcs">
-      <fieldset class="dc"><legend>Para todos</legend><label><input type="checkbox" id="doc1"><span>Identificación con foto vigente, tuya y de tu cónyuge</span></label><label><input type="checkbox" id="doc2"><span>Tarjeta de Seguro Social o carta de ITIN de cada persona de la declaración</span></label><label><input type="checkbox" id="doc3"><span>Fecha de nacimiento de todos</span></label><label><input type="checkbox" id="doc4"><span>Declaración de taxes del año anterior</span></label><label><input type="checkbox" id="doc5"><span>Número de ruta y de cuenta del banco para el depósito directo</span></label><label><input type="checkbox" id="doc6"><span>Cartas del IRS que hayas recibido y tu IP PIN, si tienes</span></label></fieldset>
+      <fieldset class="dc"><legend>Taxes personales: para todos</legend><label><input type="checkbox" id="doc4"><span>Declaración personal de taxes del año anterior (Form 1040 completa)</span></label><label><input type="checkbox" id="doc1"><span>Identificación con foto vigente, tuya y de tu cónyuge</span></label><label><input type="checkbox" id="doc2"><span>Tarjeta de Seguro Social o carta de ITIN de cada persona de la declaración</span></label><label><input type="checkbox" id="doc3"><span>Fecha de nacimiento de todos</span></label><label><input type="checkbox" id="doc5"><span>Número de ruta y de cuenta del banco para el depósito directo</span></label><label><input type="checkbox" id="doc6"><span>Cartas del IRS que hayas recibido y tu IP PIN, si tienes</span></label></fieldset>
       <fieldset class="dc"><legend>Ingresos de 2026</legend><label><input type="checkbox" id="doc7"><span>W-2 de cada trabajo</span></label><label><input type="checkbox" id="doc8"><span>1099-NEC, 1099-MISC o 1099-K</span></label><label><input type="checkbox" id="doc9"><span>1099-G de desempleo</span></label><label><input type="checkbox" id="doc10"><span>SSA-1099 del Seguro Social y 1099-R de retiro</span></label><label><input type="checkbox" id="doc11"><span>1099-INT, 1099-DIV o 1099-B de bancos e inversiones</span></label><label><input type="checkbox" id="doc12"><span>Ingresos en efectivo, de renta o de criptomonedas, aunque no tengas forma</span></label></fieldset>
       <fieldset class="dc"><legend>Hijos y dependientes</legend><label><input type="checkbox" id="doc13"><span>Seguro Social o ITIN de cada dependiente</span></label><label><input type="checkbox" id="doc14"><span>Acta de nacimiento</span></label><label><input type="checkbox" id="doc15"><span>Prueba de que vivieron contigo: carta de la escuela, del médico o del seguro</span></label><label><input type="checkbox" id="doc16"><span>Guardería: recibos, nombre, dirección y número de taxes del proveedor</span></label></fieldset>
       <fieldset class="dc"><legend>Seguro médico</legend><label><input type="checkbox" id="doc17"><span>1095-A si tuviste seguro del Marketplace (Obamacare). Sin esa forma no debemos presentar la declaración</span></label></fieldset>
       <fieldset class="dc"><legend>Créditos y deducciones</legend><label><input type="checkbox" id="doc18"><span>1098 de la hipoteca e impuestos de la propiedad</span></label><label><input type="checkbox" id="doc19"><span>1098-T de estudios y 1098-E de préstamo estudiantil</span></label><label><input type="checkbox" id="doc20"><span>Recibos de donaciones</span></label><label><input type="checkbox" id="doc21"><span>Propinas y horas extra: talones de pago o registros</span></label><label><input type="checkbox" id="doc22"><span>Préstamo de auto: intereses pagados en 2026, contrato y número VIN</span></label><label><input type="checkbox" id="doc23"><span>Documentos migratorios, si vas a pedir créditos con reembolso</span></label></fieldset>
       <fieldset class="dc"><legend>Trabajas por cuenta propia</legend><label><input type="checkbox" id="doc24"><span>Total de ingresos del año</span></label><label><input type="checkbox" id="doc25"><span>Gastos por categoría, con recibos</span></label><label><input type="checkbox" id="doc26"><span>Registro de millas del vehículo</span></label><label><input type="checkbox" id="doc27"><span>Compras de equipo o herramientas</span></label><label><input type="checkbox" id="doc28"><span>Pagos a contratistas y pagos estimados al IRS</span></label></fieldset>
-      <fieldset class="dc"><legend>Compañías (LLC, S-Corp, C-Corp)</legend><label><input type="checkbox" id="doc29"><span>Carta del EIN y documentos de registro</span></label><label><input type="checkbox" id="doc30"><span>Estado de ganancias y pérdidas, y balance</span></label><label><input type="checkbox" id="doc31"><span>Estados de cuenta del banco y de tarjetas</span></label><label><input type="checkbox" id="doc32"><span>Nómina: W-3, 941 y 940</span></label><label><input type="checkbox" id="doc33"><span>Datos y porcentaje de cada socio</span></label><label><input type="checkbox" id="doc34"><span>Declaración del año anterior y aprobación de S-Corp, si aplica</span></label></fieldset>
+      <fieldset class="dc"><legend>Compañías (LLC, S-Corp, C-Corp)</legend><label><input type="checkbox" id="doc29"><span>Carta del EIN y documentos de registro</span></label><label><input type="checkbox" id="doc30"><span>Estado de ganancias y pérdidas, y balance</span></label><label><input type="checkbox" id="doc31"><span>Estados de cuenta del banco y de tarjetas</span></label><label><input type="checkbox" id="doc32"><span>Nómina: W-3, 941 y 940</span></label><label><input type="checkbox" id="doc33"><span>Datos y porcentaje de cada socio</span></label><label><input type="checkbox" id="doc34"><span>Declaración de la compañía del año anterior y aprobación de S-Corp, si aplica</span></label></fieldset>
       <fieldset class="dc"><legend>Solicitar o renovar el ITIN</legend><label><input type="checkbox" id="doc35"><span>Pasaporte original vigente</span></label><label><input type="checkbox" id="doc36"><span>Carta del ITIN anterior, si vas a renovar</span></label><label><input type="checkbox" id="doc37"><span>La declaración de taxes que lo acompaña</span></label><label><input type="checkbox" id="doc38"><span>Para dependientes, pregúntanos antes: pueden pedir documentos adicionales</span></label></fieldset>
     </div>
     <div class="season-cta">
@@ -505,9 +525,23 @@ nav.main a{white-space:nowrap}
       <h2>Agenda tu <em>cita con BAAEVA</em></h2>
       <p>Elige el día y la hora. Cada cita dura 1 hora, de lunes a viernes, de 8:00 a. m. a 8:00 p. m., <strong>hora de Florida (Tampa)</strong>. Solo aparecen los horarios libres.</p>
     </div>
-    <div class="cal"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33jtF4klkbuAZTxCyQq1nVFQyrRN_iEwgLsJd4LAVrBQOJ9HBBz9qLpny2IrAgu5zrVXvo3Otb?gv=true" title="Calendario para agendar una cita con BAAEVA Hispanic Family Documents" loading="lazy"></iframe></div>
+    <div class="bk" id="bk" data-api="https://script.google.com/macros/s/AKfycbwAdW0uCezc-nmrxXvFZ72ZQ65HSyO6CpKRbgdF-2ctCUn2Mm64VNMCJFVY8R5Cg13gfA/exec">
+      <p class="bk-msg" id="bkMsg" role="status">Cargando los horarios libres…</p>
+      <div id="bkPick" hidden>
+        <h3>1. Elige el día</h3><div class="bk-days" id="bkDays"></div>
+        <h3 id="bkHt">2. Elige la hora</h3><div class="bk-hours" id="bkHours"></div>
+      </div>
+      <form id="bkForm" hidden>
+        <h3 id="bkSel"></h3>
+        <label>Nombre y apellido<input name="name" required minlength="3" maxlength="80" autocomplete="name"></label>
+        <label>Teléfono o WhatsApp<input name="phone" type="tel" required maxlength="25" autocomplete="tel"></label>
+        <label>Correo electrónico<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Tipo de trámite<select name="service" required><option value="">Elige uno</option><option>Taxes personales</option><option>Taxes de compañía</option><option>ITIN</option><option>Contabilidad</option><option>Formularios de inmigración</option><option>Traducción</option><option>Notarización (Notary Public)</option><option>Otro</option></select></label>
+        <label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-red" type="submit">Confirmar mi cita</button>
+      </form>
+    </div>
     <div class="season-cta">
-      <a class="btn btn-navy" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33jtF4klkbuAZTxCyQq1nVFQyrRN_iEwgLsJd4LAVrBQOJ9HBBz9qLpny2IrAgu5zrVXvo3Otb?gv=true" target="_blank" rel="noopener">Abrir el calendario aparte</a>
       <a class="btn btn-wa" href="https://wa.me/18138302858?text=Hola%2C%20quiero%20agendar%20una%20cita">Prefiero WhatsApp</a>
     </div>
     <div class="ask" id="otro-horario">
@@ -893,6 +927,50 @@ nav.main a{white-space:nowrap}
     if(e.submitter&&e.submitter.value==='mail')location.href='mailto:baaeva23@gmail.com?subject='+encodeURIComponent('Solicitud de otro horario - '+v('n'))+'&body='+encodeURIComponent(t);
     else{var u='https://wa.me/18138302858?text='+encodeURIComponent(t);if(!window.open(u,'_blank'))location.href=u}
   };
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},box=$('bk'),api=box.dataset.api,days=[],day=null,hour=null;
+  var DS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
+      M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function dt(d){var a=d.split('-');return new Date(a[0],a[1]-1,a[2])}
+  function hr(h){return (h%12||12)+':00 '+(h<12?'a. m.':'p. m.')}
+  function msg(t,bad){var m=$('bkMsg');m.textContent=t;m.className='bk-msg'+(bad?' bad':'');m.hidden=!t}
+  function btn(p,h,f,on){var b=document.createElement('button');b.type='button';b.className='o';b.innerHTML=h;b.setAttribute('aria-pressed',on);b.onclick=f;p.appendChild(b)}
+  function draw(){
+    var a=$('bkDays'),x=a.scrollLeft;a.innerHTML='';
+    days.forEach(function(q){var t=dt(q.d);btn(a,'<small>'+DS[t.getDay()]+'</small><b>'+t.getDate()+'</b><small>'+M[t.getMonth()].slice(0,3)+'</small>',function(){day=q;hour=null;draw()},q===day)});
+    a.scrollLeft=x;
+    var t=dt(day.d),n=DL[t.getDay()]+' '+t.getDate()+' de '+M[t.getMonth()];
+    $('bkHt').textContent='2. Elige la hora del '+n+' (hora de Florida)';
+    var c=$('bkHours');c.innerHTML='';
+    day.h.forEach(function(q){btn(c,'<b>'+hr(q[0])+'</b><small>'+(q[1]>1?q[1]+' cupos':'Queda 1 cupo')+'</small>',function(){hour=q[0];draw();$('bkForm').scrollIntoView({block:'nearest'})},q[0]===hour)});
+    $('bkForm').hidden=hour===null;
+    if(hour!==null)$('bkSel').textContent='3. Tus datos para el '+n+', '+hr(hour);
+  }
+  function load(note){
+    return fetch(api,{credentials:'omit'}).then(function(r){return r.json()}).then(function(j){
+      if(!j.ok)throw 0;
+      days=j.days;var k=day&&day.d;day=days.filter(function(q){return q.d===k})[0]||days[0];hour=null;
+      if(!day){msg('No quedan horarios libres por ahora. Escríbenos por WhatsApp al 813-830-2858.');$('bkPick').hidden=true;$('bkForm').hidden=true;return}
+      $('bkPick').hidden=false;msg(note||'',!!note);draw();
+    }).catch(function(){$('bkPick').hidden=true;$('bkForm').hidden=true;msg('No pudimos cargar los horarios. Escríbenos por WhatsApp al 813-830-2858 y te damos la cita.',true)});
+  }
+  $('bkForm').onsubmit=function(e){
+    e.preventDefault();
+    var f=e.target,b=f.querySelector('[type=submit]'),o={date:day.d,hour:hour},when=$('bkSel').textContent.replace('3. Tus datos para el ','');
+    ['name','phone','email','service','web'].forEach(function(k){o[k]=f.elements[k].value});
+    if(o.phone.replace(/\D/g,'').length<10){msg('Escribe tu teléfono completo, con el código de área.',true);f.elements.phone.focus();return}
+    b.disabled=true;b.textContent='Reservando…';msg('');
+    fetch(api,{method:'POST',credentials:'omit',body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){
+      if(j.ok){$('bkPick').hidden=true;f.hidden=true;msg('Tu cita quedó reservada para el '+when+', hora de Florida. Te enviamos la invitación a '+o.email+'. Si no la ves, revisa el correo no deseado.');box.scrollIntoView({block:'center'});return}
+      if(j.error==='ocupado')return load('Ese horario se acaba de llenar. Elige otro, por favor.');
+      msg(j.error==='limite'?'Ya tienes 2 citas reservadas con ese correo. Para otra, escríbenos por WhatsApp al 813-830-2858.':j.error==='datos'?'Revisa tus datos: nombre, teléfono, correo y tipo de trámite.':'No pudimos reservar la cita. Escríbenos por WhatsApp al 813-830-2858.',true);
+    }).catch(function(){msg('Se cortó la conexión y no sabemos si la cita quedó. Revisa tu correo antes de intentarlo otra vez, o escríbenos al 813-830-2858.',true)})
+    .then(function(){b.disabled=false;b.textContent='Confirmar mi cita'});
+  };
+  load();
 })();
 </script>
 <script src="assistant.js"></script>
