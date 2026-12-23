@@ -328,7 +328,7 @@ html{scroll-padding-top:140px}
 .st .st-f{font-size:.86rem;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .st-f a{color:var(--blue);font-weight:700}
 nav.main a{white-space:nowrap}
-@media (min-width:1201px) and (max-width:1320px){nav.main a{padding:9px 10px;font-size:.9rem}}
+@media (min-width:1201px){nav.main a{padding:9px 10px;font-size:.92rem}}
 .dcs{columns:2;column-gap:20px;margin-top:46px}
 .dc{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}
 .dc legend{float:left;width:100%;padding:0;margin-bottom:8px;font-weight:800;font-size:1.15rem;color:var(--navy)}
@@ -343,13 +343,17 @@ nav.main a{white-space:nowrap}
   body.pd .sec-head h2{font-size:20pt}body.pd .dcs{columns:2;margin-top:14px}
   body.pd .dc{padding:8px 12px;margin-bottom:10px}body.pd .dc label{font-size:9.5pt;padding:3px 0}body.pd .dc legend{font-size:11.5pt}
 }
+.cal{margin-top:40px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.cal iframe{display:block;width:100%;height:760px;border:0}
+.fine-dl a{color:var(--blue);font-weight:700}
+@media (max-width:640px){.cal iframe{height:900px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="site" id="siteHeader">
-  <div class="season-bar"><div class="in"><span><span class="long">Temporada de taxes 2027: </span><span id="barTxt">separa tu cita desde ahora</span></span><a href="#temporada">Ver fechas</a></div></div>
+  <div class="season-bar"><div class="in"><span><span class="long">Temporada de taxes 2027: </span><span id="barTxt">separa tu cita desde ahora</span></span><a href="#agendar">Agendar cita</a></div></div>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="BAAEVA Hispanic Family Documents LLC, inicio">
       <span class="logo"><img src="img/logo-hfd.webp" alt="BAAEVA Hispanic Family Documents LLC" width="700" height="340"></span>
@@ -359,6 +363,7 @@ nav.main a{white-space:nowrap}
     <nav class="main" id="mainNav">
       <a href="#temporada">Taxes 2027</a>
       <a href="#documentos">Documentos</a>
+      <a href="#agendar">Citas</a>
       <a href="#noticias">Noticias</a>
       <a href="#servicios">Servicios</a>
       <a href="#equipo">Equipo</a>
@@ -379,6 +384,7 @@ nav.main a{white-space:nowrap}
       <p class="lead">Te ayudamos con documentos, traducciones, taxes, ITIN, notarizaciones, seguros, contabilidad y trámites de negocios, con trato claro, humano y en español.</p>
       <div class="hero-actions">
         <a class="btn btn-red" href="tel:8138302874"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>Llamar ahora</a>
+        <a class="btn btn-white" href="#agendar">Agendar cita</a>
         <a class="btn btn-glass" href="#servicios">Ver servicios</a>
       </div>
       <ul class="creds">
@@ -449,7 +455,7 @@ nav.main a{white-space:nowrap}
       <div class="cd end" data-to="2027-04-15T23:59:59-04:00" data-open="La fecha límite de abril ya pasó. Si te falta declarar, escríbenos."><h3>Termina para declaraciones personales</h3><p class="dt">Jueves, 15 de abril de 2027</p><div class="units" role="timer" aria-label="Termina para declaraciones personales"><div><b data-u="d">--</b><span>días</span></div><div><b data-u="h">--</b><span>horas</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>seg</span></div></div><small>Con extensión puedes presentar hasta el 15 de octubre. La extensión da más tiempo para presentar, no para pagar.</small></div>
     </div>
     <div class="season-cta">
-      <a class="btn btn-wa" href="https://wa.me/18138302858?text=Hola%2C%20quiero%20separar%20mi%20cita%20para%20los%20taxes%202026">Separar cita por WhatsApp</a>
+      <a class="btn btn-red" href="#agendar">Agendar mi cita</a>
       <a class="btn btn-navy" href="#solicita-servicio">Llenar el formulario</a>
     </div>
   </div>
@@ -474,13 +480,29 @@ nav.main a{white-space:nowrap}
     </div>
     <div class="season-cta">
       <button class="btn btn-navy" type="button" id="printDocs">Imprimir la lista</button>
-      <a class="btn btn-wa" href="https://wa.me/18138302858?text=Hola%2C%20quiero%20separar%20mi%20cita%20para%20los%20taxes%202026">Separar cita por WhatsApp</a>
+      <a class="btn btn-red" href="#agendar">Agendar mi cita</a>
     </div>
     <p class="fine-dl">¿Te falta algo? Avísanos antes de la cita. Por seguridad, no envíes números de Seguro Social ni de cuenta bancaria por comentarios o redes sociales. BAAEVA Hispanic Family Documents LLC · WhatsApp 813-830-2858. No somos CPA ni abogados.</p>
   </div>
 </section>
 
-<section class="section" id="fechas-limite">
+<section class="section" id="agendar">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Agenda en línea</span>
+      <h2>Agenda tu <em>cita con BAAEVA</em></h2>
+      <p>Elige el día y la hora. Cada cita dura 1 hora, de lunes a viernes, de 8:00 a. m. a 8:00 p. m. Solo aparecen los horarios libres.</p>
+    </div>
+    <div class="cal"><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33jtF4klkbuAZTxCyQq1nVFQyrRN_iEwgLsJd4LAVrBQOJ9HBBz9qLpny2IrAgu5zrVXvo3Otb?gv=true" title="Calendario para agendar una cita con BAAEVA Hispanic Family Documents" loading="lazy"></iframe></div>
+    <div class="season-cta">
+      <a class="btn btn-navy" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ33jtF4klkbuAZTxCyQq1nVFQyrRN_iEwgLsJd4LAVrBQOJ9HBBz9qLpny2IrAgu5zrVXvo3Otb?gv=true" target="_blank" rel="noopener">Abrir el calendario aparte</a>
+      <a class="btn btn-wa" href="https://wa.me/18138302858?text=Hola%2C%20quiero%20agendar%20una%20cita">Prefiero WhatsApp</a>
+    </div>
+    <p class="fine-dl">Recibirás la confirmación por correo. Después te avisamos si la cita será en persona o a distancia. Revisa <a href="#documentos">qué documentos traer</a>. No escribas tu número de Seguro Social ni datos del banco en el formulario. No somos CPA ni abogados y no damos asesoría legal.</p>
+  </div>
+</section>
+
+<section class="section tint" id="fechas-limite">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Fechas límite federales</span>
@@ -506,7 +528,7 @@ nav.main a{white-space:nowrap}
   </div>
 </section>
 
-<section class="section tint" id="annual-report">
+<section class="section" id="annual-report">
   <div class="wrap ar">
     <div>
       <span class="eyebrow">Compañías de Florida</span>
@@ -532,7 +554,7 @@ nav.main a{white-space:nowrap}
   </div>
 </section>
 
-<section class="section" id="noticias">
+<section class="section tint" id="noticias">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Noticias del IRS</span>
@@ -570,7 +592,7 @@ nav.main a{white-space:nowrap}
   </div>
 </section>
 
-<section class="section tint" id="servicios">
+<section class="section" id="servicios">
   <div class="wrap">
     <div class="sec-head center reveal">
       <span class="eyebrow">Nuestros servicios</span>
@@ -657,7 +679,7 @@ nav.main a{white-space:nowrap}
   </div>
 </section>
 
-<section class="section" id="equipo">
+<section class="section tint" id="equipo">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Equipo profesional</span>
@@ -702,7 +724,7 @@ nav.main a{white-space:nowrap}
   </div>
 </section>
 
-<section class="section tint" id="seguros">
+<section class="section" id="seguros">
   <div class="wrap">
     <div class="ins reveal">
       <div>
@@ -716,7 +738,7 @@ nav.main a{white-space:nowrap}
 </section>
 
 <!-- Formulario de clientes potenciales -->
-<section class="section" id="solicita-servicio">
+<section class="section tint" id="solicita-servicio">
   <style>
     .lf{background:#fff;border:1px solid #e3e7f0;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(10,30,70,.08);max-width:760px;margin:0 auto;text-align:left}
     .lf h3{margin:0 0 4px;font-size:1.3rem}.lf .lf-sub{margin:0 0 16px;color:#4a5568}
