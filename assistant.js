@@ -317,7 +317,7 @@
     <input id="userInput" type="text" placeholder="Escribe tu pregunta aquí..." autocomplete="off">
     <button class="send-btn" id="sendBtn" aria-label="Enviar">➤</button>
   </div>
-  <div class="footer-note">No somos abogados ni ofrecemos asesoría legal · Tampa, FL · BAAEVA23@GMAIL.COM</div>
+  <div class="footer-note">No somos CPA ni abogados. No damos asesoría legal · Tampa, FL · BAAEVA23@GMAIL.COM</div>
 </div>
     </div>
     <button id="baaevaChatFab" aria-label="Abrir asistente BAAEVA" title="Asistente BAAEVA">
@@ -347,7 +347,7 @@ const TOPIC_MSG = {
   intro: "Hola, quisiera información sobre sus servicios",
   inmigracion: "Hola, quisiera información sobre preparación de documentos de inmigración",
   taxes: "Hola, quisiera información sobre taxes y contabilidad",
-  notaria: "Hola, quisiera información sobre servicios de notaría",
+  notaria: "Hola, quisiera información sobre notarizaciones",
   negocios: "Hola, quisiera información sobre servicios para mi negocio",
   seguros: "Hola, quisiera información sobre seguros",
   itin: "Hola, quisiera información sobre el trámite de ITIN",
@@ -383,8 +383,8 @@ function advisorsHTML(topic){
 
 const KB = {
   intro: {
-    text: `¡Hola! Soy el asistente de <strong>BAAEVA Hispanic Family Documents LLC</strong>. Te ayudamos con documentos, taxes, ITIN, notaría, seguros, contabilidad y trámites de negocios, con trato claro y en español.<br><br>¿En qué te puedo ayudar hoy?`,
-    chips: ["Inmigración y documentos", "Taxes y contabilidad", "ITIN", "Notaría y documentos", "Negocios", "Seguros"]
+    text: `¡Hola! Soy el asistente de <strong>BAAEVA Hispanic Family Documents LLC</strong>. Te ayudamos con documentos, taxes, ITIN, notarizaciones, seguros, contabilidad y trámites de negocios, con trato claro y en español.<br><br>¿En qué te puedo ayudar hoy?`,
+    chips: ["Inmigración y documentos", "Taxes y contabilidad", "ITIN", "Notarizaciones y documentos", "Negocios", "Seguros"]
   },
   inmigracion: {
     text: `<strong>Inmigración y documentos</strong> — preparación de formas migratorias y asistencia documental (no asesoría legal):
@@ -417,9 +417,9 @@ const KB = {
     chips: ["Negocios", "ITIN", "Cómo agendar una cita"]
   },
   notaria: {
-    text: `<strong>Notaría y documentos</strong> — cubrimos todo lo que necesites notarizar:
+    text: `<strong>Notarizaciones y documentos</strong> — cubrimos todo lo que necesites notarizar:
     <ul>
-      <li>Bodas — somos notarios comisionados y podemos oficiar tu ceremonia</li>
+      <li>Bodas — como Notary Public de Florida podemos oficiar tu ceremonia</li>
       <li>Apostillas para documentos que se usarán fuera de EE.UU.</li>
       <li>Notarizaciones generales y reconocimiento de firma (acknowledgment)</li>
       <li>Poderes notariales (power of attorney) — generales, médicos o financieros</li>
@@ -427,7 +427,7 @@ const KB = {
       <li>Permisos de viaje para menores</li>
       <li>Contratos, aplicaciones de empleo, renta y VPK</li>
     </ul>
-    Nuestros notarios están comisionados en Florida y te orientamos sobre cuál documento necesitas según tu trámite.`,
+    Yamile y Ernesto tienen comisión de Notary Public del Estado de Florida. No somos abogados y no damos asesoría legal.`,
     chips: ["Inmigración y documentos", "Cómo agendar una cita"]
   },
   negocios: {
@@ -458,7 +458,7 @@ const KB = {
     chips: ["Sí, contactar asesor", "Inmigración y documentos", "Cómo agendar una cita"]
   },
   legal: {
-    text: `Para ser transparentes: <strong>no somos abogados y no ofrecemos asesoría legal</strong>. Nuestros servicios son de preparación, asistencia documental, taxes, notaría, seguros y gestión administrativa.<br><br>Si tu caso necesita asesoría legal o representación, te podemos contactar con un bufete de abogados de confianza para que tu caso quede en buenas manos.`,
+    text: `Para ser transparentes: <strong>no somos abogados y no ofrecemos asesoría legal</strong>. Nuestros servicios son de preparación, asistencia documental, taxes, notarizaciones, seguros y gestión administrativa.<br><br>Si tu caso necesita asesoría legal o representación, te podemos contactar con un bufete de abogados de confianza para que tu caso quede en buenas manos.`,
     chips: ["Inmigración y documentos", "Cómo agendar una cita"]
   },
   precio: {
@@ -474,7 +474,7 @@ const KB = {
     chips: ["Inmigración y documentos", "Taxes y contabilidad", "Seguros"]
   },
   fallback: {
-    text: `No estoy seguro de haber entendido bien esa pregunta. Puedo contarte sobre inmigración y documentos, taxes y contabilidad, ITIN, notaría, negocios o seguros. ¿Sobre cuál te gustaría saber más?`,
+    text: `No estoy seguro de haber entendido bien esa pregunta. Puedo contarte sobre inmigración y documentos, taxes y contabilidad, ITIN, notarizaciones, negocios o seguros. ¿Sobre cuál te gustaría saber más?`,
     chips: ["Inmigración y documentos", "Taxes y contabilidad", "ITIN", "Seguros"]
   }
 };
@@ -482,7 +482,7 @@ const KB = {
 const CHIP_MAP = {
   "Inmigración y documentos": "inmigracion",
   "Taxes y contabilidad": "taxes",
-  "Notaría y documentos": "notaria",
+  "Notarizaciones y documentos": "notaria",
   "Negocios": "negocios",
   "Seguros": "seguros",
   "ITIN": "itin",
@@ -497,7 +497,7 @@ function matchTopic(text){
   if (/(seguro|insurance|vida|dental|workers comp|liability|fianza|bono)/.test(t)) return "seguros";
   if (/(inmigrac|asilo|residencia|ciudadania|ciudadanía|visa|permiso de trabajo|parole|ar-11|foia|peticion)/.test(t)) return "inmigracion";
   if (/(impuesto|tax|1040|1120|1065|payroll|bookkeeping|contabilidad|w-2|w-4|1099|declaraci|corporativ)/.test(t)) return "taxes";
-  if (/(notaria|notaría|traducc|apostilla|poder|testamento|boda|firma|matrimonio)/.test(t)) return "notaria";
+  if (/(notariz|notaria|notaría|traducc|apostilla|poder|testamento|boda|firma|matrimonio)/.test(t)) return "notaria";
   if (/(negocio|empresa|llc|corporaci|ein|boi|dot|mc|licencia)/.test(t)) return "negocios";
   if (/(legal|abogad|asesoria legal|asesoría legal)/.test(t)) return "legal";
   if (/(precio|costo|cuanto|cuánto|tarifa)/.test(t)) return "precio";
