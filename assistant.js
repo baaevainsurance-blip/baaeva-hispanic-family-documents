@@ -30,6 +30,7 @@
 @keyframes baaevaPop{from{opacity:0; transform:translateY(12px) scale(.98);}to{opacity:1; transform:translateY(0) scale(1);}}
 #baaevaChatWindow .app{height:100%; max-height:none; width:100%; background:#f4f6f9 !important;}
 @media (max-width:520px){
+  #baaevaChatFab.abierto{top:12px !important; bottom:auto !important; right:12px !important; width:46px !important; height:46px !important;}
   #baaevaChatFab{right:16px; bottom:16px; width:64px; height:64px;}
   #baaevaChatWindow{right:0; bottom:0; width:100vw; max-width:100vw; height:100vh; max-height:100vh; background:#f4f6f9; border-radius:0;}
   #baaevaChatWindow .app{border-radius:0; border:none;}
@@ -38,7 +39,7 @@
 
   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;600;700&display=swap');
 
-  :root{
+  :host{
     --ink:#1f2530;
     --paper:#f4f6f9;
     --teal:#13294b;
@@ -291,6 +292,14 @@
 .app{height:100vh; max-height:none; border-radius:0; border:none;}
   }
 
+
+  .lead label{display:block;font-weight:700;font-size:13px;margin-top:9px;}
+  .lead input:not([type=checkbox]),.lead textarea{display:block;width:100%;margin-top:3px;border:1px solid #8b96a8;border-radius:9px;padding:9px 11px;font:16px 'Karla',Arial,sans-serif;color:#1f2530;background:#fff;}
+  .lead .ok{font-weight:500;}.lead small{display:block;margin-top:8px;}
+  .lead button{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:999px;background:#c8202f;color:#fff;font:700 15px 'Karla',Arial,sans-serif;cursor:pointer;}
+  .lead .err{color:#a31420;font-weight:700;margin-top:7px;}
+  .send-btn{color:#fff !important;}.chip{min-height:36px;}
+  .input-bar input{font-size:16px !important;}
   .chat::-webkit-scrollbar{width:6px;}
   .chat::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px;}
 </style>
@@ -332,6 +341,7 @@
   fab.addEventListener('click', () => {
     const isOpen = win.classList.toggle('open');
     fab.setAttribute('aria-label', isOpen ? 'Cerrar asistente BAAEVA' : 'Abrir asistente BAAEVA');
+    fab.classList.toggle('abierto', isOpen);
     fabIcon.style.display = isOpen ? 'none' : 'inline';
     fabClose.style.display = isOpen ? 'inline' : 'none';
   });
@@ -491,97 +501,112 @@ const CHIP_MAP = {
   "Sí, contactar asesor": "contacto"
 };
 
+/* ---- Temas de taxes 2026 (IRS.gov, revisado 23 dic 2026) ---- */
+const AVISO='<br><br><small>Información general; tu caso puede ser distinto. No somos CPA ni abogados.</small>';
+const DATOS='Que me contacten',CITA='Agendar cita',PAPELES='¿Qué papeles llevo?';
+/* clave: [palabras que lo activan (peso 2 si empieza con +), respuesta, botones] */
+const FAQ={
+ cita:['+cita +agendar +reservar +turno horario hora abierto atienden sabado domingo','Puedes <a class="tel-link" href="#agendar" data-ir>reservar tu cita aquí en la página</a>. Atendemos por cita, de lunes a viernes de 8 a. m. a 8 p. m., hora de Florida. Si necesitas otro horario, pídelo y evaluamos tu caso. Te confirmamos si será en persona o a distancia.',[PAPELES,DATOS]],
+ papeles:['+papel +documento +llevar +traer necesito requisito lista','Depende del trámite. Mira la <a class="tel-link" href="#documentos" data-ir>lista de documentos</a>. Para taxes, lo básico es tu identificación, Social o ITIN de todos, tus W-2 y 1099, y la declaración del año pasado.',[CITA,DATOS]],
+ donde:['+direccion +ubicacion +donde_estan +donde_quedan oficina donde quedan local estan lugar','Estamos en Tampa, Florida, y también atendemos a distancia. Por correo: PO Box 11100, Tampa, FL 33680. El lugar de tu cita te lo confirmamos al reservar.',[CITA,DATOS]],
+ cuestionario:['+cuestionario +quiz trivia jugar aprender','Prueba cuánto sabes con nuestro <a class="tel-link" href="/cuestionario/">cuestionario de taxes</a>: 20 temas con respuestas explicadas.',['Preguntas de taxes']],
+ seguridad:['+seguro_social +tarjeta_credito cuenta banco clave','Por tu seguridad, <strong>no escribas aquí tu Social, ITIN ni datos del banco</strong>. Eso se entrega solo en tu cita.',[CITA,DATOS]],
+ itinrenovar:['+renovar_itin +itin_vencido +vencio_itin +vencio +vencido renovar expiro','Un ITIN puede vencer y a veces hay que renovarlo antes de declarar. Somos Certifying Acceptance Agent (CAA) del IRS: revisamos tus documentos para que no tengas que mandar los originales por correo.',[DATOS,CITA]],
+ estados:['+estado_civil +cabeza_de_familia +soltero +casado +casada +casarme +divorciado +divorcio +separado viudo viuda conjunto','Cuenta cómo estés el <strong>31 de diciembre</strong>. Deducción estándar de 2026: soltero $16,100, cabeza de familia $24,150, casados en conjunto $32,200. Si estás casado y viven juntos, normalmente <strong>no</strong> puedes ser cabeza de familia.',['Dependientes','Detallar o estándar',DATOS]],
+ creditos:['+credito +creditos +reembolsable beneficio','Un crédito baja directo lo que debes. Los más comunes de 2026: por hijos (hasta $2,200 cada uno), por trabajo o EITC (hasta $8,231 con tres o más), por cuido de niños y por estudios. Para cobrar la parte reembolsable de algunos, ahora se revisa tu estatus migratorio.',['Crédito por hijos','EITC','Cuido de niños']],
+ f1040:['+1040 +propina +propinas +overtime +horas_extra schedule nuevo cambio cambios','El 1040 de 2026 pregunta si eres ciudadano, nacional o estás autorizado a trabajar. Y en el Schedule 1-A van las propinas (hasta $25,000), la parte extra del overtime (hasta $12,500 por persona), el interés de carro nuevo ensamblado en EE. UU. (hasta $10,000) y $6,000 si tienes 65 o más. Todas tienen límite de ingreso.',['Créditos',DATOS]],
+ refund:['+refund +reembolso +rembolso +devolucion +cheque_irs llego demora tarda','Míralo gratis en <a class="tel-link" href="https://www.irs.gov/refunds" target="_blank" rel="noopener">irs.gov/refunds</a> con cuatro datos: Social o ITIN, estado civil, año y cantidad exacta. Electrónica: míralo 24 horas después; suele tardar unas 3 semanas. En papel: 6 semanas o más. Con EITC no sale antes de mediados de febrero.',['¿Los enviaron de verdad?',DATOS]],
+ fraude:['+fraude +estafa +estafaron +amenaza +phishing llamada llamaron regalo identidad robaron','El IRS casi siempre te escribe primero por correo postal. No cobra con tarjetas de regalo ni amenaza con arrestarte por teléfono: cuelga. Reporta la llamada a TIGTA, 800-366-4484. Si usaron tu Social, es el Form 14039. Todo está en <a class="tel-link" href="https://www.irs.gov/help/report-fraud" target="_blank" rel="noopener">irs.gov/help/report-fraud</a>.',[DATOS]],
+ fechas:['+fecha +fecha_limite +extension +plazo +vence +multa +tarde cuando abril ultimo dia','El último día para los taxes de 2026 es el <strong>15 de abril de 2027</strong>. Con extensión (Form 4868), hasta el 15 de octubre, pero es para presentar, <strong>no para pagar</strong>. Si debes y no presentas, normalmente es 5% por mes. Aunque no tengas el dinero, presenta.',[CITA,DATOS]],
+ dependientes:['+dependiente +dependientes +reclamar mama papa padres sobrino primo abuela','Un hijo cuenta si es menor de 19, o menor de 24 si estudia a tiempo completo, y vivió contigo más de medio año. Hermanos, sobrinos y padres también pueden contar, con otras reglas. Dos personas no pueden reclamar al mismo.',['Crédito por hijos','Estados civiles',DATOS]],
+ eitc:['+eitc +eic +credito_por_trabajo gane poco','El crédito por ingreso del trabajo (EITC) de 2026 va de $664 sin hijos hasta $8,231 con tres o más, según tu ingreso. Necesitan Social válido tú, tu cónyuge y los hijos que pongas. Con ITIN no se puede. Sin hijos, debes tener entre 25 y 64 años.',['Crédito por hijos',DATOS]],
+ hijos:['+credito_por_hijos +hijo +hijos +child nino ninos bebe','Hasta <strong>$2,200 por hijo</strong> menor de 17 al 31 de diciembre, con Social válido para trabajar. Hasta $1,700 pueden ser reembolsables, según tu ingreso y tu estatus. Si ya cumplió 17 o tiene ITIN, puede quedar hasta $500.',['Dependientes','EITC',DATOS]],
+ estudios:['+universidad +1098 +estudiar +estudiante +college +estudio escuela matricula','Guarda tu <strong>1098-T</strong>. American Opportunity: hasta $2,500 por estudiante, los primeros cuatro años. Lifetime Learning: hasta $2,000 por declaración, sirve hasta para una clase. Desde 2026 piden Social válido para trabajar; el ITIN ya no alcanza.',['Créditos',DATOS]],
+ adopcion:['+adopcion +adoptar +adoptado','El crédito de 2026 llega a $17,670 por niño, y hasta $5,120 pueden ser reembolsables. Cuentan abogados, corte, cuotas y viajes. Adoptar al hijo de tu cónyuge no cuenta.',[DATOS]],
+ becas:['+beca +becas','Desde el <strong>1 de enero de 2027</strong> hay un crédito de hasta $1,700 por persona por donar a organizaciones de becas aprobadas. Lo que dones en 2026 no cuenta para este crédito.',['Donaciones',DATOS]],
+ preparador:['+preparador +ptin +fantasma prepara preparo hizo','Señales de alarma: cobra un porcentaje de tu refund, te pide firmar en blanco, manda el refund a su cuenta o no te da copia. Al final del 1040 deben ir su nombre, firma y PTIN. Si inventó algo, se corrige con el 1040-X.',['¿Los enviaron de verdad?',DATOS]],
+ enviados:['+enviaron +enviados +aceptada +aceptado +aceptaron +rechazada +rechazaron +transcript submission','Enviada no es lo mismo que aceptada. Pide el <strong>Submission ID</strong> y la fecha en que el IRS la aceptó. También puedes verlo en irs.gov/refunds, o en el transcript de tu cuenta de irs.gov.',['¿Dónde está mi refund?',DATOS]],
+ cuido:['+cuido +cuidado +daycare +ninera +guarderia +babysitter w-10 2441','Trae el nombre, dirección y Social, ITIN o EIN de quien cuida (Form W-10), los recibos del año y tus W-2. El niño debía ser menor de 13. No cuentan los campamentos donde se queda a dormir ni la escuela de kínder en adelante.',['Crédito por hijos',CITA]],
+ solar:['+solar +solares +panel +paneles +electrico tesla energia ventanas','El crédito federal para paneles, ventanas y aire eficiente de tu casa terminó el <strong>31 de diciembre de 2025</strong>. El de carros eléctricos, el 30 de septiembre de 2025. Si te sobró crédito de paneles puestos antes, pasa a tus taxes de 2026 con el Form 5695.',[DATOS]],
+ retiro:['+retiro +ira +401k +401 +ahorro +ahorrar jubilacion','El crédito del ahorrador llega a $1,000 por persona. Topes de 2026: $40,250 soltero, $60,375 cabeza de familia, $80,500 en conjunto. Puedes poner dinero en una IRA para 2026 hasta el 15 de abril de 2027.',[DATOS]],
+ donar:['+donacion +donaciones +donar +done +iglesia +diezmo caridad ofrenda','Nuevo en 2026: sin detallar deducciones, restas hasta $1,000 ($2,000 en conjunto) de donaciones en dinero a organizaciones calificadas. Guarda comprobante; desde $250 de una vez, pide la carta.',['Detallar o estándar',DATOS]],
+ detallar:['+detallar +itemizar +estandar +deduccion +deducciones hipoteca recibos medicos','Se usa la más alta: la deducción estándar ($16,100 soltero, $24,150 cabeza de familia, $32,200 en conjunto) o detallar hipoteca, impuestos con tope, donaciones y ciertos gastos médicos. Los gastos de tu negocio van aparte.',['Trabajo por mi cuenta',DATOS]],
+ cuenta:['+por_mi_cuenta +cash +efectivo +1099 +millas +milla +uber +contratista +independiente +self gastos schedule_c','Todo se declara, aunque te paguen en cash y no llegue un 1099. Con $400 o más de ganancia tienes que presentar. Restas materiales, herramientas, seguro y millas: en 2026, 72.5 centavos hasta junio y 76 desde julio. Normalmente se paga cada trimestre.',['Taxes y contabilidad',DATOS]],
+ cuentatemas:['+preguntas_de_taxes temas','Pregúntame lo que quieras, o escoge un tema:',['Crédito por hijos','EITC','¿Dónde está mi refund?','Fechas límite','Trabajo por mi cuenta','Estados civiles','Donaciones','Paneles solares']],
+ gracias:['+gracias +adios +listo +perfecto','¡Con gusto! Sigue nuestra página en <a class="tel-link" href="https://www.facebook.com/profile.php?id=61596430284202" target="_blank" rel="noopener">Facebook</a> y <a class="tel-link" href="https://www.youtube.com/@BAAEVAHispanic" target="_blank" rel="noopener">YouTube</a> para más consejos.',[CITA]]
+};
+const SERV={
+ inmigracion:'+inmigracion +asilo +residencia +ciudadania +visa +uscis +parole +foia +green +peticion +permiso_de_trabajo +ead +naturalizacion i-130 i-485 i-765 n-400 ar-11 corte',
+ taxes:'+taxes +tax +impuesto +impuestos +contabilidad +bookkeeping +payroll +nomina +w-2 +1120 +1065 declaracion declarar',
+ notaria:'+notario +notaria +notarizar +notarizacion +apostilla +apostillar +poder +testamento +boda +traduccion +traducir +traducciones firma affidavit',
+ negocios:'+negocio +compania +empresa +llc +corporacion +ein +dot +licencia +annual annual_report abrir registrar',
+ seguros:'+seguro +seguros +insurance +dental +vida +liability +fianza +bono +poliza auto salud',
+ itin:'+itin +w-7 +acceptance',
+ legal:'+legal +abogado +abogados +asesoria',
+ precio:'+precio +costo +cuesta +cobran +cuanto +tarifa +vale',
+ idioma:'+ingles +idioma +espanol english',
+ contacto:'+contacto +contactar +llamar +telefono +whatsapp +correo +email +persona +humano hablar yamile ernesto',
+ intro:'+hola +buenas +buenos +hello +hi saludos'
+};
+Object.assign(CHIP_MAP,{'Preguntas de taxes':'cuentatemas',[CITA]:'cita',[PAPELES]:'papeles','Créditos':'creditos','Crédito por hijos':'hijos','EITC':'eitc','Cuido de niños':'cuido','Dependientes':'dependientes','Detallar o estándar':'detallar','Estados civiles':'estados','¿Dónde está mi refund?':'refund','¿Los enviaron de verdad?':'enviados','Fechas límite':'fechas','Trabajo por mi cuenta':'cuenta','Donaciones':'donar','Paneles solares':'solar'});
+const NOTAX={cita:1,papeles:1,donde:1,cuestionario:1,seguridad:1,itinrenovar:1,cuentatemas:1,gracias:1};
+for(const k in FAQ)KB[k]={text:FAQ[k][1]+(NOTAX[k]?'':AVISO),chips:FAQ[k][2]};
+KB.intro.text='¡Hola! Soy el asistente automático de <strong>BAAEVA Hispanic Family Documents LLC</strong>. Pregúntame de taxes, ITIN, documentos, notarizaciones o citas. Si no sé la respuesta, te paso con Yamile o Ernesto.<br><br>¿En qué te ayudo?';
+KB.intro.chips=['Preguntas de taxes','ITIN','Inmigración y documentos',CITA,PAPELES,DATOS];
+KB.negocios.text='<strong>Negocios</strong>: registro de compañías (LLC, Corp), Annual Report de Florida, DOT, MC y licencias comerciales, fianzas y apoyo documental para pequeños negocios.';
+KB.precio={text:'El costo depende del trámite y de tus documentos. Déjanos tus datos y te damos el precio de tu caso.',chips:[DATOS,CITA]};
+KB.fallback={text:'Esa no la sé contestar bien, y prefiero no inventar. ¿Quieres que Yamile o Ernesto te respondan? Déjanos tu nombre y teléfono.',chips:[DATOS,'Preguntas de taxes',CITA]};
+KB.itin.text='Tramitamos tu <strong>ITIN</strong>. Somos <strong>Certifying Acceptance Agent (CAA) del IRS</strong>: revisamos tus documentos y te acompañamos en el proceso, para que no tengas que mandar los originales por correo.';
+['itin','inmigracion','taxes','notaria','negocios','seguros','legal','idioma'].forEach(k=>KB[k].chips=[DATOS,CITA].concat(k=='taxes'?['Preguntas de taxes']:[]));
+
+const limpia=s=>' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ\-]+/g,' ').trim()+' ';
+const LISTA=[...Object.entries(FAQ).map(([k,v])=>[k,v[0]]),...Object.entries(SERV)].map(([k,s])=>[k,s.split(' ').map(p=>{const f=p[0]=='+';p=p.replace('+','').replace(/_/g,' ');return[p,(f?3:1)+(p.includes(' ')?4:0)]})]);
 function matchTopic(text){
-  const t = text.toLowerCase();
-  if (/itin/.test(t)) return "itin";
-  if (/(seguro|insurance|vida|dental|workers comp|liability|fianza|bono)/.test(t)) return "seguros";
-  if (/(inmigrac|asilo|residencia|ciudadania|ciudadanía|visa|permiso de trabajo|parole|ar-11|foia|peticion)/.test(t)) return "inmigracion";
-  if (/(impuesto|tax|1040|1120|1065|payroll|bookkeeping|contabilidad|w-2|w-4|1099|declaraci|corporativ)/.test(t)) return "taxes";
-  if (/(notariz|notaria|notaría|traducc|apostilla|poder|testamento|boda|firma|matrimonio)/.test(t)) return "notaria";
-  if (/(negocio|empresa|llc|corporaci|ein|boi|dot|mc|licencia)/.test(t)) return "negocios";
-  if (/(legal|abogad|asesoria legal|asesoría legal)/.test(t)) return "legal";
-  if (/(precio|costo|cuanto|cuánto|tarifa)/.test(t)) return "precio";
-  if (/(ingles|inglés|idioma|espanol|español)/.test(t)) return "idioma";
-  if (/(cita|contact|asesor|telefono|teléfono|llamar|agendar|hablar|correo|email)/.test(t)) return "contacto";
-  if (/(hola|buenas|hi|hello)/.test(t)) return "intro";
-  return "fallback";
+  const t=limpia(text);let mejor='fallback',max=1.5;
+  for(const [k,ps] of LISTA){let n=0;for(const [p,w] of ps)if(t.includes(' '+p+' ')||(p.length>4&&t.includes(' '+p+'s ')))n+=w;
+    if(k=='intro'||k=='precio'||k=='gracias'||k=='papeles')n*=.8; if(n>max){max=n;mejor=k}}
+  return mejor;
 }
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const privado=s=>/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/.test(s)||/\b(?:\d[ -]?){13,17}\b/.test(s);
 
-function addBubble(role, html){
-  const row = document.createElement('div');
-  row.className = 'row ' + role;
-  const b = document.createElement('div');
-  b.className = 'bubble';
-  b.innerHTML = html;
-  row.appendChild(b);
-  chat.appendChild(row);
-  chat.scrollTop = chat.scrollHeight;
-  return row;
+function addBubble(role,html){const row=document.createElement('div');row.className='row '+role;const b=document.createElement('div');b.className='bubble';b.innerHTML=html;row.appendChild(b);chat.appendChild(row);
+  b.querySelectorAll('[data-ir]').forEach(a=>a.onclick=()=>{if(innerWidth<=520)fab.click()});
+  if(role=='bot')chat.scrollTop=row.offsetTop-chat.offsetTop-12;else chat.scrollTop=chat.scrollHeight;return row}
+function addChips(chips){const wrap=document.createElement('div');wrap.className='chips';chips.forEach(l=>{const btn=document.createElement('button');btn.type='button';btn.className='chip'+(l==DATOS?' gold':'');btn.textContent=l;btn.onclick=()=>handleUserMessage(l);wrap.appendChild(btn)});chat.appendChild(wrap)}
+let lastTopic='intro',preguntas=[];
+const waY=root.getElementById('waYamile'),waE=root.getElementById('waErnesto');
+function botReply(k){const ctx=k=='contacto'?lastTopic:k,e=KB[k]||KB.fallback;
+  setTimeout(()=>{addBubble('bot',typeof e.text=='function'?e.text(ctx):e.text);if(e.chips)addChips(k=='contacto'?[DATOS,CITA]:e.chips)},350);
+  if(k!='contacto')lastTopic=k;waY.href=waLink('yamile',ctx);waE.href=waLink('ernesto',ctx)}
+
+function pedirDatos(){
+  const row=addBubble('bot',`<form class="lead"><strong>Déjanos tus datos y te contactamos</strong>
+  <label>Nombre<input name="nombre" required maxlength="80" autocomplete="name"></label>
+  <label>Teléfono o WhatsApp<input name="telefono" type="tel" required maxlength="20" autocomplete="tel"></label>
+  <label>¿Qué necesitas?<textarea name="mensaje" rows="3" maxlength="600" required></textarea></label>
+  <label class="ok"><input type="checkbox" name="acepto" value="si" required> Acepto que me contacten por teléfono o WhatsApp, y que reciban las preguntas que hice en este chat.</label>
+  <small>No escribas tu Social, ITIN ni datos del banco.</small><button type="submit">Enviar</button><div class="err" role="alert"></div></form>`);
+  const f=row.querySelector('form'),v=n=>f.elements[n].value.trim();
+  f.elements.mensaje.value=preguntas.slice(-1)[0]||'';
+  f.onsubmit=async e=>{e.preventDefault();const er=f.querySelector('.err'),b=f.querySelector('button');
+    if(v('telefono').replace(/\D/g,'').length<10){er.textContent='Revisa el teléfono: faltan números.';return}
+    if(privado(v('mensaje'))){er.textContent='Quita los números de Social, ITIN, tarjeta o banco, por tu seguridad.';return}
+    b.disabled=true;b.textContent='Enviando…';
+    const wa='https://wa.me/18138302858?text='+encodeURIComponent('Hola, soy '+v('nombre')+'. '+v('mensaje'));
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'chat-asistente','bot-field':'',nombre:v('nombre'),telefono:v('telefono'),mensaje:v('mensaje'),preguntas:preguntas.slice(-10).join(' | '),acepto:'si'})});
+      if(!r.ok)throw 0;const n=esc(v('nombre'));f.replaceWith();row.querySelector('.bubble').innerHTML='Gracias, <strong>'+n+'</strong>. Ya recibimos tu mensaje y te vamos a contactar. Si es urgente, <a class="tel-link" href="'+wa+'" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.';addChips([CITA,'Preguntas de taxes'])}
+    catch{b.disabled=false;b.textContent='Enviar';er.innerHTML='No se pudo enviar. <a class="tel-link" href="'+wa+'" target="_blank" rel="noopener">Mándalo por WhatsApp</a>.'}};
 }
-
-function addChips(chips){
-  const wrap = document.createElement('div');
-  wrap.className = 'chips';
-  chips.forEach(label=>{
-    const btn = document.createElement('button');
-    btn.className = 'chip' + (label.startsWith('Sí') ? ' gold' : '');
-    btn.textContent = label;
-    btn.onclick = () => handleUserMessage(label);
-    wrap.appendChild(btn);
-  });
-  chat.appendChild(wrap);
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function showTyping(){
-  const row = document.createElement('div');
-  row.className = 'row bot';
-  row.id = 'typingRow';
-  row.innerHTML = `<div class="bubble typing"><span></span><span></span><span></span></div>`;
-  chat.appendChild(row);
-  chat.scrollTop = chat.scrollHeight;
-}
-function removeTyping(){
-  const t = root.getElementById('typingRow');
-  if (t) t.remove();
-}
-
-let lastTopic = 'intro';
-const waYamileBtn = root.getElementById('waYamile');
-const waErnestoBtn = root.getElementById('waErnesto');
-
-function updateHeaderWA(topic){
-  waYamileBtn.href = waLink('yamile', topic);
-  waErnestoBtn.href = waLink('ernesto', topic);
-}
-
-function botReply(topicKey){
-  showTyping();
-  const contextTopic = (topicKey === 'contacto') ? lastTopic : topicKey;
-  setTimeout(()=>{
-    removeTyping();
-    const entry = KB[topicKey] || KB.fallback;
-    const html = (typeof entry.text === 'function') ? entry.text(contextTopic) : entry.text;
-    addBubble('bot', html);
-    if (entry.chips) addChips(entry.chips);
-  }, 550 + Math.random()*350);
-  if (topicKey !== 'contacto') lastTopic = topicKey;
-  updateHeaderWA(contextTopic);
-}
-
 function handleUserMessage(text){
-  if (!text.trim()) return;
-  addBubble('user', text);
-  input.value = '';
-  const topic = CHIP_MAP[text] || matchTopic(text);
-  botReply(topic);
+  text=text.trim().slice(0,400);if(!text)return;input.value='';
+  if(privado(text)){addBubble('user','(número oculto por seguridad)');botReply('seguridad');return}
+  addBubble('user',esc(text));
+  if(text==DATOS){pedirDatos();return}
+  if(!CHIP_MAP[text])preguntas.push(text);
+  botReply(CHIP_MAP[text]||matchTopic(text));
 }
-
-sendBtn.addEventListener('click', ()=> handleUserMessage(input.value));
-input.addEventListener('keydown', (e)=>{
-  if (e.key === 'Enter') handleUserMessage(input.value);
-});
-
+sendBtn.addEventListener('click',()=>handleUserMessage(input.value));
+input.addEventListener('keydown',e=>{if(e.key==='Enter')handleUserMessage(input.value)});
 botReply('intro');
-
 })();

@@ -618,6 +618,7 @@ nav.main a{white-space:nowrap}
       <span class="eyebrow">Noticias del IRS</span>
       <h2>Lo nuevo para <em>tus taxes de 2026</em></h2>
       <!-- NOTICIAS:REVISADO --><p>Revisado el <time datetime="2026-12-23">23 de diciembre de 2026</time> con fuentes oficiales.</p><!-- /NOTICIAS:REVISADO -->
+      <p style="margin-top:18px"><a class="btn btn-navy" href="/cuestionario/">Prueba cuánto sabes de taxes</a></p>
     </div>
     <div class="news">
       <!-- NOTICIAS:LISTA (las más recientes primero; solo fuentes oficiales) -->
@@ -913,6 +914,8 @@ nav.main a{white-space:nowrap}
   else bar.textContent='¿te falta declarar? Escríbenos';
 })();
 </script>
+<!-- Formulario del chat: Netlify lo lee aquí y assistant.js lo envía -->
+<form name="chat-asistente" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nombre"><input name="telefono"><textarea name="mensaje"></textarea><textarea name="preguntas"></textarea><input name="acepto"></form>
 <!-- Asistente virtual BAAEVA (mismo de la página anterior) -->
 <script>
 (function(){
